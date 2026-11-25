@@ -1,0 +1,57 @@
+{
+  "dataset": {
+    "bytes": 925932,
+    "sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+    "url": "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz"
+  },
+  "dataset_asset_id": 165460216,
+  "dataset_release": "v0.1.10",
+  "evalplus_commit": "e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2",
+  "evalplus_version": "v0.3.1",
+  "retrieved_utc": "2026-10-30T06:32:35Z",
+  "sources": {
+    "evalplus/config.py": {
+      "bytes": 292,
+      "git_blob": "7987ba39c1ad2eb586e17b14aa2a1beb13b7c4fa",
+      "sha256": "dc14b4400cbf05d5bcab5b94d785f046cca22b0dbc10bc9756f8356dc42f18e3",
+      "url": "https://raw.githubusercontent.com/evalplus/evalplus/e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2/evalplus/config.py"
+    },
+    "evalplus/data/__init__.py": {
+      "bytes": 498,
+      "git_blob": "64e8d726996293f90dfdbd1e93a7db809697b8fb",
+      "sha256": "c3588d9eb01c8d8ba4be882d620c721db518f648c92f3b10171d716aaf62f728",
+      "url": "https://raw.githubusercontent.com/evalplus/evalplus/e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2/evalplus/data/__init__.py"
+    },
+    "evalplus/data/humaneval.py": {
+      "bytes": 3454,
+      "git_blob": "9e32b5885d5fff689f6706e9abbd15886e3d5a1f",
+      "sha256": "105969e0c700fa77f18b1ae7dd06230e22f81540cf030ddca2cbfeb2630055b4",
+      "url": "https://raw.githubusercontent.com/evalplus/evalplus/e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2/evalplus/data/humaneval.py"
+    },
+    "evalplus/data/utils.py": {
+      "bytes": 6105,
+      "git_blob": "2b5fab8735542e85fb02b668c6dc6fcebff30d1e",
+      "sha256": "15dc36203f078cdf6c213b5ff55469e23e166e4fe898d46e7287fa4a0e100fbc",
+      "url": "https://raw.githubusercontent.com/evalplus/evalplus/e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2/evalplus/data/utils.py"
+    },
+    "evalplus/eval/__init__.py": {
+      "bytes": 10555,
+      "git_blob": "e83167c5c0048cf34ed1a64455127e704abb2471",
+      "sha256": "76857b678cddca08dcaf54d7927b9a77826715cf657654ca5baf6c2b267f4c34",
+      "url": "https://raw.githubusercontent.com/evalplus/evalplus/e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2/evalplus/eval/__init__.py"
+    },
+    "evalplus/eval/_special_oracle.py": {
+      "bytes": 1900,
+      "git_blob": "12201dc717b226485e30960381437321c53f9af4",
+      "sha256": "92b126b907ee493121b55de06f6a34058b6e18adc8cf1c48737eedcd83f24cdd",
+      "url": "https://raw.githubusercontent.com/evalplus/evalplus/e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2/evalplus/eval/_special_oracle.py"
+    },
+    "evalplus/eval/utils.py": {
+      "bytes": 5110,
+      "git_blob": "4170bcbd13e50155a0af21c8341a8e00e0d256bb",
+      "sha256": "0aec25f437dbc7637219ba749ba71921670e71cd2e70b1cc23988896c0754bb1",
+      "url": "https://raw.githubusercontent.com/evalplus/evalplus/e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2/evalplus/eval/utils.py"
+    }
+  },
+  "upstream_asset_checksum": null
+}

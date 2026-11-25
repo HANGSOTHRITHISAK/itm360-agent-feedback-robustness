@@ -1,0 +1,18 @@
+{
+  "schema": "itm360-benchmark-source-v1",
+  "evalplus_version": "v0.3.1",
+  "evalplus_commit": "e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2",
+  "dataset_release": "v0.1.10",
+  "dataset_asset_id": 165460216,
+  "dataset_bytes": 925932,
+  "dataset_url": "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz",
+  "source_blobs": {
+    "evalplus/config.py": "7987ba39c1ad2eb586e17b14aa2a1beb13b7c4fa",
+    "evalplus/data/__init__.py": "64e8d726996293f90dfdbd1e93a7db809697b8fb",
+    "evalplus/data/humaneval.py": "9e32b5885d5fff689f6706e9abbd15886e3d5a1f",
+    "evalplus/data/utils.py": "2b5fab8735542e85fb02b668c6dc6fcebff30d1e",
+    "evalplus/eval/__init__.py": "e83167c5c0048cf34ed1a64455127e704abb2471",
+    "evalplus/eval/_special_oracle.py": "12201dc717b226485e30960381437321c53f9af4",
+    "evalplus/eval/utils.py": "4170bcbd13e50155a0af21c8341a8e00e0d256bb"
+  }
+}

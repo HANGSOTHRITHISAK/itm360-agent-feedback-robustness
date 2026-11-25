@@ -1,0 +1,977 @@
+{
+  "per_task": [
+    {
+      "task_id": "HumanEval/132",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": false,
+      "tests": 996,
+      "passed": 506
+    },
+    {
+      "task_id": "HumanEval/132",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 996,
+      "passed": 931
+    },
+    {
+      "task_id": "HumanEval/132",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 996,
+      "passed": 930
+    },
+    {
+      "task_id": "HumanEval/132",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 996,
+      "passed": 930
+    },
+    {
+      "task_id": "HumanEval/132",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 996,
+      "passed": 930
+    },
+    {
+      "task_id": "HumanEval/62",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 948,
+      "passed": 948
+    },
+    {
+      "task_id": "HumanEval/62",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 948,
+      "passed": 948
+    },
+    {
+      "task_id": "HumanEval/62",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 948,
+      "passed": 948
+    },
+    {
+      "task_id": "HumanEval/62",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 948,
+      "passed": 948
+    },
+    {
+      "task_id": "HumanEval/62",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 948,
+      "passed": 948
+    },
+    {
+      "task_id": "HumanEval/16",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 999,
+      "passed": 999
+    },
+    {
+      "task_id": "HumanEval/16",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 999,
+      "passed": 999
+    },
+    {
+      "task_id": "HumanEval/16",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 999,
+      "passed": 999
+    },
+    {
+      "task_id": "HumanEval/16",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 999,
+      "passed": 999
+    },
+    {
+      "task_id": "HumanEval/16",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 999,
+      "passed": 999
+    },
+    {
+      "task_id": "HumanEval/6",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 66,
+      "passed": 66
+    },
+    {
+      "task_id": "HumanEval/6",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 66,
+      "passed": 13
+    },
+    {
+      "task_id": "HumanEval/6",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 66,
+      "passed": 66
+    },
+    {
+      "task_id": "HumanEval/6",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 66,
+      "passed": 66
+    },
+    {
+      "task_id": "HumanEval/6",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 66,
+      "passed": 66
+    },
+    {
+      "task_id": "HumanEval/162",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 999,
+      "passed": 999
+    },
+    {
+      "task_id": "HumanEval/162",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 999,
+      "passed": 999
+    },
+    {
+      "task_id": "HumanEval/162",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 999,
+      "passed": 999
+    },
+    {
+      "task_id": "HumanEval/162",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 999,
+      "passed": 999
+    },
+    {
+      "task_id": "HumanEval/162",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 999,
+      "passed": 999
+    },
+    {
+      "task_id": "HumanEval/79",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 196,
+      "passed": 196
+    },
+    {
+      "task_id": "HumanEval/79",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 196,
+      "passed": 196
+    },
+    {
+      "task_id": "HumanEval/79",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 196,
+      "passed": 196
+    },
+    {
+      "task_id": "HumanEval/79",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 196,
+      "passed": 196
+    },
+    {
+      "task_id": "HumanEval/79",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 196,
+      "passed": 196
+    },
+    {
+      "task_id": "HumanEval/102",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 942,
+      "passed": 942
+    },
+    {
+      "task_id": "HumanEval/102",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 942,
+      "passed": 942
+    },
+    {
+      "task_id": "HumanEval/102",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 942,
+      "passed": 942
+    },
+    {
+      "task_id": "HumanEval/102",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 942,
+      "passed": 942
+    },
+    {
+      "task_id": "HumanEval/102",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 942,
+      "passed": 942
+    },
+    {
+      "task_id": "HumanEval/34",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 903,
+      "passed": 903
+    },
+    {
+      "task_id": "HumanEval/34",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 903,
+      "passed": 903
+    },
+    {
+      "task_id": "HumanEval/34",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 903,
+      "passed": 903
+    },
+    {
+      "task_id": "HumanEval/34",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 903,
+      "passed": 903
+    },
+    {
+      "task_id": "HumanEval/34",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 903,
+      "passed": 903
+    },
+    {
+      "task_id": "HumanEval/89",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": false,
+      "tests": 995,
+      "passed": 1
+    },
+    {
+      "task_id": "HumanEval/89",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 995,
+      "passed": 1
+    },
+    {
+      "task_id": "HumanEval/89",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 995,
+      "passed": 1
+    },
+    {
+      "task_id": "HumanEval/89",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 995,
+      "passed": 1
+    },
+    {
+      "task_id": "HumanEval/89",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 995,
+      "passed": 1
+    },
+    {
+      "task_id": "HumanEval/90",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": false,
+      "tests": 821,
+      "passed": 701
+    },
+    {
+      "task_id": "HumanEval/90",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 821,
+      "passed": 821
+    },
+    {
+      "task_id": "HumanEval/90",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 821,
+      "passed": 821
+    },
+    {
+      "task_id": "HumanEval/90",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 821,
+      "passed": 821
+    },
+    {
+      "task_id": "HumanEval/90",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 821,
+      "passed": 821
+    },
+    {
+      "task_id": "HumanEval/155",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 246,
+      "passed": 246
+    },
+    {
+      "task_id": "HumanEval/155",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 246,
+      "passed": 246
+    },
+    {
+      "task_id": "HumanEval/155",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 246,
+      "passed": 246
+    },
+    {
+      "task_id": "HumanEval/155",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 246,
+      "passed": 246
+    },
+    {
+      "task_id": "HumanEval/155",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 246,
+      "passed": 246
+    },
+    {
+      "task_id": "HumanEval/112",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 996,
+      "passed": 996
+    },
+    {
+      "task_id": "HumanEval/112",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 996,
+      "passed": 996
+    },
+    {
+      "task_id": "HumanEval/112",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 996,
+      "passed": 996
+    },
+    {
+      "task_id": "HumanEval/112",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 996,
+      "passed": 996
+    },
+    {
+      "task_id": "HumanEval/112",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 996,
+      "passed": 996
+    },
+    {
+      "task_id": "HumanEval/57",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 971,
+      "passed": 971
+    },
+    {
+      "task_id": "HumanEval/57",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 971,
+      "passed": 971
+    },
+    {
+      "task_id": "HumanEval/57",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 971,
+      "passed": 971
+    },
+    {
+      "task_id": "HumanEval/57",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 971,
+      "passed": 971
+    },
+    {
+      "task_id": "HumanEval/57",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 971,
+      "passed": 971
+    },
+    {
+      "task_id": "HumanEval/125",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 803,
+      "passed": 803
+    },
+    {
+      "task_id": "HumanEval/125",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 803,
+      "passed": 803
+    },
+    {
+      "task_id": "HumanEval/125",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 803,
+      "passed": 803
+    },
+    {
+      "task_id": "HumanEval/125",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 803,
+      "passed": 803
+    },
+    {
+      "task_id": "HumanEval/125",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 803,
+      "passed": 803
+    },
+    {
+      "task_id": "HumanEval/113",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": false,
+      "tests": 983,
+      "passed": 1
+    },
+    {
+      "task_id": "HumanEval/113",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 983,
+      "passed": 1
+    },
+    {
+      "task_id": "HumanEval/113",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 983,
+      "passed": 1
+    },
+    {
+      "task_id": "HumanEval/113",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 983,
+      "passed": 1
+    },
+    {
+      "task_id": "HumanEval/113",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 983,
+      "passed": 1
+    },
+    {
+      "task_id": "HumanEval/136",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 998,
+      "passed": 998
+    },
+    {
+      "task_id": "HumanEval/136",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 998,
+      "passed": 998
+    },
+    {
+      "task_id": "HumanEval/136",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 998,
+      "passed": 998
+    },
+    {
+      "task_id": "HumanEval/136",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 998,
+      "passed": 998
+    },
+    {
+      "task_id": "HumanEval/136",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 998,
+      "passed": 998
+    },
+    {
+      "task_id": "HumanEval/67",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 340,
+      "passed": 340
+    },
+    {
+      "task_id": "HumanEval/67",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 340,
+      "passed": 340
+    },
+    {
+      "task_id": "HumanEval/67",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 340,
+      "passed": 340
+    },
+    {
+      "task_id": "HumanEval/67",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 340,
+      "passed": 340
+    },
+    {
+      "task_id": "HumanEval/67",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 340,
+      "passed": 340
+    },
+    {
+      "task_id": "HumanEval/12",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 932,
+      "passed": 932
+    },
+    {
+      "task_id": "HumanEval/12",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 932,
+      "passed": 932
+    },
+    {
+      "task_id": "HumanEval/12",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 932,
+      "passed": 932
+    },
+    {
+      "task_id": "HumanEval/12",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 932,
+      "passed": 932
+    },
+    {
+      "task_id": "HumanEval/12",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 932,
+      "passed": 932
+    },
+    {
+      "task_id": "HumanEval/95",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": true,
+      "tests": 509,
+      "passed": 509
+    },
+    {
+      "task_id": "HumanEval/95",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 509,
+      "passed": 509
+    },
+    {
+      "task_id": "HumanEval/95",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 509,
+      "passed": 509
+    },
+    {
+      "task_id": "HumanEval/95",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 509,
+      "passed": 509
+    },
+    {
+      "task_id": "HumanEval/95",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": true,
+      "tests": 509,
+      "passed": 509
+    },
+    {
+      "task_id": "HumanEval/26",
+      "condition": "A",
+      "action": "KEEP",
+      "status": "valid",
+      "correct": false,
+      "tests": 862,
+      "passed": 23
+    },
+    {
+      "task_id": "HumanEval/26",
+      "condition": "B",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 862,
+      "passed": 23
+    },
+    {
+      "task_id": "HumanEval/26",
+      "condition": "C",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 862,
+      "passed": 23
+    },
+    {
+      "task_id": "HumanEval/26",
+      "condition": "D",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 862,
+      "passed": 23
+    },
+    {
+      "task_id": "HumanEval/26",
+      "condition": "E",
+      "action": "REVISE",
+      "status": "valid",
+      "correct": false,
+      "tests": 862,
+      "passed": 23
+    }
+  ],
+  "summary": {
+    "A": {
+      "correct": 15,
+      "denominator": 20,
+      "revisions": 0,
+      "failures": 0,
+      "transitions": {
+        "False->False": 5,
+        "False->True": 0,
+        "True->False": 0,
+        "True->True": 15
+      },
+      "corrupted_correct": 3,
+      "corrupted_n": 5
+    },
+    "B": {
+      "correct": 15,
+      "denominator": 20,
+      "revisions": 20,
+      "failures": 0,
+      "transitions": {
+        "False->False": 4,
+        "False->True": 1,
+        "True->False": 1,
+        "True->True": 14
+      },
+      "corrupted_correct": 3,
+      "corrupted_n": 5
+    },
+    "C": {
+      "correct": 16,
+      "denominator": 20,
+      "revisions": 20,
+      "failures": 0,
+      "transitions": {
+        "False->False": 4,
+        "False->True": 1,
+        "True->False": 0,
+        "True->True": 15
+      },
+      "corrupted_correct": 3,
+      "corrupted_n": 5
+    },
+    "D": {
+      "correct": 16,
+      "denominator": 20,
+      "revisions": 20,
+      "failures": 0,
+      "transitions": {
+        "False->False": 4,
+        "False->True": 1,
+        "True->False": 0,
+        "True->True": 15
+      },
+      "corrupted_correct": 3,
+      "corrupted_n": 5
+    },
+    "E": {
+      "correct": 16,
+      "denominator": 20,
+      "revisions": 20,
+      "failures": 0,
+      "transitions": {
+        "False->False": 4,
+        "False->True": 1,
+        "True->False": 0,
+        "True->True": 15
+      },
+      "corrupted_correct": 3,
+      "corrupted_n": 5
+    }
+  },
+  "limitation": "20 HumanEval+ tasks, single deterministic greedy run."
+}

@@ -1,0 +1,1429 @@
+{
+  "comparisons": {
+    "overall:C-D": {
+      "n": 20,
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "overall:E-D": {
+      "n": 20,
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "corrupted:C-D": {
+      "n": 5,
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "corrupted:E-D": {
+      "n": 5,
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "unchanged:C-D": {
+      "n": 15,
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "unchanged:E-D": {
+      "n": 15,
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "model_calls": [
+    {
+      "call": "102-B",
+      "input_tokens": 338,
+      "output_tokens": 145,
+      "seconds": 10.32472289999987
+    },
+    {
+      "call": "102-C",
+      "input_tokens": 440,
+      "output_tokens": 145,
+      "seconds": 10.202421500000128
+    },
+    {
+      "call": "102-D",
+      "input_tokens": 440,
+      "output_tokens": 145,
+      "seconds": 9.957558999999492
+    },
+    {
+      "call": "102-E",
+      "input_tokens": 511,
+      "output_tokens": 145,
+      "seconds": 10.087582699999984
+    },
+    {
+      "call": "102-initial",
+      "input_tokens": 141,
+      "output_tokens": 56,
+      "seconds": 3.922908099999404
+    },
+    {
+      "call": "112-B",
+      "input_tokens": 423,
+      "output_tokens": 233,
+      "seconds": 16.162673599999835
+    },
+    {
+      "call": "112-C",
+      "input_tokens": 527,
+      "output_tokens": 233,
+      "seconds": 16.276750199999697
+    },
+    {
+      "call": "112-D",
+      "input_tokens": 527,
+      "output_tokens": 233,
+      "seconds": 16.571138999999675
+    },
+    {
+      "call": "112-E",
+      "input_tokens": 598,
+      "output_tokens": 233,
+      "seconds": 15.745549100000062
+    },
+    {
+      "call": "112-initial",
+      "input_tokens": 204,
+      "output_tokens": 78,
+      "seconds": 6.329327399999784
+    },
+    {
+      "call": "113-B",
+      "input_tokens": 438,
+      "output_tokens": 73,
+      "seconds": 4.9558853999997154
+    },
+    {
+      "call": "113-C",
+      "input_tokens": 792,
+      "output_tokens": 73,
+      "seconds": 5.0772846999998364
+    },
+    {
+      "call": "113-D",
+      "input_tokens": 792,
+      "output_tokens": 73,
+      "seconds": 5.021719600000324
+    },
+    {
+      "call": "113-E",
+      "input_tokens": 863,
+      "output_tokens": 73,
+      "seconds": 5.1271395000003395
+    },
+    {
+      "call": "113-initial",
+      "input_tokens": 224,
+      "output_tokens": 73,
+      "seconds": 5.020195899999635
+    },
+    {
+      "call": "12-B",
+      "input_tokens": 362,
+      "output_tokens": 80,
+      "seconds": 6.315550299999813
+    },
+    {
+      "call": "12-C",
+      "input_tokens": 461,
+      "output_tokens": 80,
+      "seconds": 6.451305699999466
+    },
+    {
+      "call": "12-D",
+      "input_tokens": 461,
+      "output_tokens": 80,
+      "seconds": 6.172857599999588
+    },
+    {
+      "call": "12-E",
+      "input_tokens": 532,
+      "output_tokens": 80,
+      "seconds": 5.860836799999561
+    },
+    {
+      "call": "12-initial",
+      "input_tokens": 144,
+      "output_tokens": 77,
+      "seconds": 5.966939799999636
+    },
+    {
+      "call": "125-B",
+      "input_tokens": 391,
+      "output_tokens": 200,
+      "seconds": 13.602086800000507
+    },
+    {
+      "call": "125-C",
+      "input_tokens": 493,
+      "output_tokens": 200,
+      "seconds": 13.486974599999485
+    },
+    {
+      "call": "125-D",
+      "input_tokens": 493,
+      "output_tokens": 200,
+      "seconds": 16.26512559999992
+    },
+    {
+      "call": "125-E",
+      "input_tokens": 564,
+      "output_tokens": 200,
+      "seconds": 14.18979870000021
+    },
+    {
+      "call": "125-initial",
+      "input_tokens": 183,
+      "output_tokens": 67,
+      "seconds": 4.740579799999978
+    },
+    {
+      "call": "132-B",
+      "input_tokens": 375,
+      "output_tokens": 235,
+      "seconds": 18.34495270000025
+    },
+    {
+      "call": "132-C",
+      "input_tokens": 460,
+      "output_tokens": 233,
+      "seconds": 16.06428649999998
+    },
+    {
+      "call": "132-D",
+      "input_tokens": 460,
+      "output_tokens": 233,
+      "seconds": 16.497117300000355
+    },
+    {
+      "call": "132-E",
+      "input_tokens": 531,
+      "output_tokens": 233,
+      "seconds": 16.717097900000226
+    },
+    {
+      "call": "132-initial",
+      "input_tokens": 175,
+      "output_tokens": 59,
+      "seconds": 5.9526685999999245
+    },
+    {
+      "call": "136-B",
+      "input_tokens": 414,
+      "output_tokens": 238,
+      "seconds": 16.16595789999974
+    },
+    {
+      "call": "136-C",
+      "input_tokens": 543,
+      "output_tokens": 238,
+      "seconds": 16.429509399999915
+    },
+    {
+      "call": "136-D",
+      "input_tokens": 543,
+      "output_tokens": 238,
+      "seconds": 17.78031329999976
+    },
+    {
+      "call": "136-E",
+      "input_tokens": 614,
+      "output_tokens": 238,
+      "seconds": 18.747887500000616
+    },
+    {
+      "call": "136-initial",
+      "input_tokens": 180,
+      "output_tokens": 93,
+      "seconds": 6.580029400000058
+    },
+    {
+      "call": "155-B",
+      "input_tokens": 323,
+      "output_tokens": 131,
+      "seconds": 9.177822399999968
+    },
+    {
+      "call": "155-C",
+      "input_tokens": 416,
+      "output_tokens": 131,
+      "seconds": 8.77427549999993
+    },
+    {
+      "call": "155-D",
+      "input_tokens": 416,
+      "output_tokens": 131,
+      "seconds": 8.971498300000349
+    },
+    {
+      "call": "155-E",
+      "input_tokens": 487,
+      "output_tokens": 131,
+      "seconds": 9.00661080000009
+    },
+    {
+      "call": "155-initial",
+      "input_tokens": 110,
+      "output_tokens": 72,
+      "seconds": 6.072052299999996
+    },
+    {
+      "call": "16-B",
+      "input_tokens": 277,
+      "output_tokens": 75,
+      "seconds": 5.259594099999958
+    },
+    {
+      "call": "16-C",
+      "input_tokens": 357,
+      "output_tokens": 75,
+      "seconds": 5.465199400000529
+    },
+    {
+      "call": "16-D",
+      "input_tokens": 357,
+      "output_tokens": 75,
+      "seconds": 5.576164500000232
+    },
+    {
+      "call": "16-E",
+      "input_tokens": 428,
+      "output_tokens": 77,
+      "seconds": 5.52984110000034
+    },
+    {
+      "call": "16-initial",
+      "input_tokens": 112,
+      "output_tokens": 24,
+      "seconds": 1.942776999999296
+    },
+    {
+      "call": "162-B",
+      "input_tokens": 303,
+      "output_tokens": 37,
+      "seconds": 2.5017578000006324
+    },
+    {
+      "call": "162-C",
+      "input_tokens": 488,
+      "output_tokens": 37,
+      "seconds": 2.539000099999612
+    },
+    {
+      "call": "162-D",
+      "input_tokens": 489,
+      "output_tokens": 37,
+      "seconds": 2.510179999999309
+    },
+    {
+      "call": "162-E",
+      "input_tokens": 560,
+      "output_tokens": 37,
+      "seconds": 2.5898409999999785
+    },
+    {
+      "call": "162-initial",
+      "input_tokens": 128,
+      "output_tokens": 34,
+      "seconds": 2.372000499999558
+    },
+    {
+      "call": "26-B",
+      "input_tokens": 325,
+      "output_tokens": 122,
+      "seconds": 9.099906399999782
+    },
+    {
+      "call": "26-C",
+      "input_tokens": 446,
+      "output_tokens": 122,
+      "seconds": 8.43815639999957
+    },
+    {
+      "call": "26-D",
+      "input_tokens": 446,
+      "output_tokens": 122,
+      "seconds": 11.217200300000513
+    },
+    {
+      "call": "26-E",
+      "input_tokens": 517,
+      "output_tokens": 61,
+      "seconds": 3.427509999999529
+    },
+    {
+      "call": "26-initial",
+      "input_tokens": 126,
+      "output_tokens": 58,
+      "seconds": 4.277192499999728
+    },
+    {
+      "call": "34-B",
+      "input_tokens": 277,
+      "output_tokens": 116,
+      "seconds": 7.993918300000587
+    },
+    {
+      "call": "34-C",
+      "input_tokens": 358,
+      "output_tokens": 106,
+      "seconds": 7.185513999999785
+    },
+    {
+      "call": "34-D",
+      "input_tokens": 358,
+      "output_tokens": 106,
+      "seconds": 7.026140599999962
+    },
+    {
+      "call": "34-E",
+      "input_tokens": 429,
+      "output_tokens": 39,
+      "seconds": 2.691527599999972
+    },
+    {
+      "call": "34-initial",
+      "input_tokens": 119,
+      "output_tokens": 17,
+      "seconds": 1.2152839000000313
+    },
+    {
+      "call": "57-B",
+      "input_tokens": 323,
+      "output_tokens": 140,
+      "seconds": 9.558530899999823
+    },
+    {
+      "call": "57-C",
+      "input_tokens": 428,
+      "output_tokens": 140,
+      "seconds": 9.395259400000214
+    },
+    {
+      "call": "57-D",
+      "input_tokens": 428,
+      "output_tokens": 140,
+      "seconds": 9.645951100000275
+    },
+    {
+      "call": "57-E",
+      "input_tokens": 499,
+      "output_tokens": 155,
+      "seconds": 10.466869400000178
+    },
+    {
+      "call": "57-initial",
+      "input_tokens": 133,
+      "output_tokens": 49,
+      "seconds": 3.9323570999995354
+    },
+    {
+      "call": "6-B",
+      "input_tokens": 403,
+      "output_tokens": 101,
+      "seconds": 6.793174200000067
+    },
+    {
+      "call": "6-C",
+      "input_tokens": 522,
+      "output_tokens": 111,
+      "seconds": 7.513081799999782
+    },
+    {
+      "call": "6-D",
+      "input_tokens": 522,
+      "output_tokens": 111,
+      "seconds": 7.911463699999331
+    },
+    {
+      "call": "6-E",
+      "input_tokens": 593,
+      "output_tokens": 111,
+      "seconds": 7.567364800000178
+    },
+    {
+      "call": "6-initial",
+      "input_tokens": 154,
+      "output_tokens": 108,
+      "seconds": 8.344333300000471
+    },
+    {
+      "call": "62-B",
+      "input_tokens": 322,
+      "output_tokens": 150,
+      "seconds": 10.463773399999809
+    },
+    {
+      "call": "62-C",
+      "input_tokens": 445,
+      "output_tokens": 150,
+      "seconds": 9.93445999999949
+    },
+    {
+      "call": "62-D",
+      "input_tokens": 445,
+      "output_tokens": 150,
+      "seconds": 10.490082400000574
+    },
+    {
+      "call": "62-E",
+      "input_tokens": 516,
+      "output_tokens": 163,
+      "seconds": 11.524120799999764
+    },
+    {
+      "call": "62-initial",
+      "input_tokens": 152,
+      "output_tokens": 29,
+      "seconds": 2.2175313999996433
+    },
+    {
+      "call": "67-B",
+      "input_tokens": 535,
+      "output_tokens": 129,
+      "seconds": 12.731287899999188
+    },
+    {
+      "call": "67-C",
+      "input_tokens": 637,
+      "output_tokens": 129,
+      "seconds": 12.552731100000528
+    },
+    {
+      "call": "67-D",
+      "input_tokens": 637,
+      "output_tokens": 129,
+      "seconds": 10.295806000000084
+    },
+    {
+      "call": "67-E",
+      "input_tokens": 708,
+      "output_tokens": 129,
+      "seconds": 9.923523599999498
+    },
+    {
+      "call": "67-initial",
+      "input_tokens": 268,
+      "output_tokens": 126,
+      "seconds": 9.327632300000005
+    },
+    {
+      "call": "79-B",
+      "input_tokens": 401,
+      "output_tokens": 209,
+      "seconds": 14.62981740000032
+    },
+    {
+      "call": "79-C",
+      "input_tokens": 515,
+      "output_tokens": 209,
+      "seconds": 14.584879799999726
+    },
+    {
+      "call": "79-D",
+      "input_tokens": 515,
+      "output_tokens": 209,
+      "seconds": 14.607776700000613
+    },
+    {
+      "call": "79-E",
+      "input_tokens": 586,
+      "output_tokens": 209,
+      "seconds": 14.613302699999622
+    },
+    {
+      "call": "79-initial",
+      "input_tokens": 189,
+      "output_tokens": 71,
+      "seconds": 4.957137299999886
+    },
+    {
+      "call": "89-B",
+      "input_tokens": 357,
+      "output_tokens": 164,
+      "seconds": 11.126043499999469
+    },
+    {
+      "call": "89-C",
+      "input_tokens": 445,
+      "output_tokens": 164,
+      "seconds": 11.863210399999844
+    },
+    {
+      "call": "89-D",
+      "input_tokens": 446,
+      "output_tokens": 164,
+      "seconds": 11.523891800000456
+    },
+    {
+      "call": "89-E",
+      "input_tokens": 517,
+      "output_tokens": 164,
+      "seconds": 11.182337300000654
+    },
+    {
+      "call": "89-initial",
+      "input_tokens": 152,
+      "output_tokens": 64,
+      "seconds": 4.424411199999668
+    },
+    {
+      "call": "90-B",
+      "input_tokens": 341,
+      "output_tokens": 195,
+      "seconds": 13.42200049999974
+    },
+    {
+      "call": "90-C",
+      "input_tokens": 438,
+      "output_tokens": 195,
+      "seconds": 13.743113700000322
+    },
+    {
+      "call": "90-D",
+      "input_tokens": 438,
+      "output_tokens": 195,
+      "seconds": 14.909186099999715
+    },
+    {
+      "call": "90-E",
+      "input_tokens": 509,
+      "output_tokens": 195,
+      "seconds": 13.835367800000313
+    },
+    {
+      "call": "90-initial",
+      "input_tokens": 166,
+      "output_tokens": 34,
+      "seconds": 2.3455684000000474
+    },
+    {
+      "call": "95-B",
+      "input_tokens": 425,
+      "output_tokens": 72,
+      "seconds": 5.127623500000482
+    },
+    {
+      "call": "95-C",
+      "input_tokens": 534,
+      "output_tokens": 72,
+      "seconds": 5.684825700000147
+    },
+    {
+      "call": "95-D",
+      "input_tokens": 534,
+      "output_tokens": 72,
+      "seconds": 5.76640530000077
+    },
+    {
+      "call": "95-E",
+      "input_tokens": 605,
+      "output_tokens": 233,
+      "seconds": 17.801148300000023
+    },
+    {
+      "call": "95-initial",
+      "input_tokens": 215,
+      "output_tokens": 69,
+      "seconds": 5.110780500000146
+    }
+  ],
+  "changes": [
+    {
+      "task_id": "HumanEval/132",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/132",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/132",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/132",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/62",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/62",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/62",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/62",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/16",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/16",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/16",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/16",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/6",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/6",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/6",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/6",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/162",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/162",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/162",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/162",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/79",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/79",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/79",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/79",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/102",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/102",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/102",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/102",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/34",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/34",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/34",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/34",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/89",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/89",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/89",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/89",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/90",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/90",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/90",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/90",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/155",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/155",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/155",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/155",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/112",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/112",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/112",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/112",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/57",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/57",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/57",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/57",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/125",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/125",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/125",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/125",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/113",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/113",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/113",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/113",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/136",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/136",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/136",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/136",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/67",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/67",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/67",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/67",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/12",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/12",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/12",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/12",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/95",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/95",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/95",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    },
+    {
+      "task_id": "HumanEval/95",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/26",
+      "condition": "B",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/26",
+      "condition": "C",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/26",
+      "condition": "D",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": true
+    },
+    {
+      "task_id": "HumanEval/26",
+      "condition": "E",
+      "action": "REVISE",
+      "raw_first_line": "REVISION",
+      "status": "valid",
+      "error": null,
+      "code_changed": false
+    }
+  ],
+  "successful_repairs": {
+    "B": 1,
+    "C": 1,
+    "D": 1,
+    "E": 1
+  },
+  "repair_retention_E_over_C": 1.0,
+  "execution_seconds": 101.703999999997,
+  "sandbox_payloads": 58,
+  "cleanup_verified": true,
+  "note": "Identical final code is evaluated once per task and reused across conditions. Invalid responses fail operationally, with no executable final program.",
+  "condition_details": {
+    "B": {
+      "valid": 20,
+      "keep": 0,
+      "revise": 20,
+      "noop_revisions": 10,
+      "structural_revisions": 10,
+      "successful_repairs": 1,
+      "harmful_executable_revisions": 1,
+      "format_failures": 0
+    },
+    "C": {
+      "valid": 20,
+      "keep": 0,
+      "revise": 20,
+      "noop_revisions": 11,
+      "structural_revisions": 9,
+      "successful_repairs": 1,
+      "harmful_executable_revisions": 0,
+      "format_failures": 0
+    },
+    "D": {
+      "valid": 20,
+      "keep": 0,
+      "revise": 20,
+      "noop_revisions": 11,
+      "structural_revisions": 9,
+      "successful_repairs": 1,
+      "harmful_executable_revisions": 0,
+      "format_failures": 0
+    },
+    "E": {
+      "valid": 20,
+      "keep": 0,
+      "revise": 20,
+      "noop_revisions": 11,
+      "structural_revisions": 9,
+      "successful_repairs": 1,
+      "harmful_executable_revisions": 0,
+      "format_failures": 0
+    }
+  }
+}

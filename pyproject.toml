@@ -1,0 +1,6 @@
+[project]
+name = "itm360-agent-feedback-robustness"
+version = "0.1.0"
+description = "Controlled study of LLM code-revision robustness to imperfect test feedback"
+requires-python = ">=3.12,<3.13"
+dependencies = []

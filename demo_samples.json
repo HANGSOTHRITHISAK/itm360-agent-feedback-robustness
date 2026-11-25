@@ -1,0 +1,86 @@
+{
+  "case_16": {
+    "initial": "def count_distinct_characters(string: str) -> int:\n    return len(set(string.lower()))",
+    "report": "{\"passed\":2,\"tests\":[{\"actual\":0,\"error\":null,\"expected\":1,\"input\":[\"\"],\"passed\":false},{\"actual\":5,\"error\":null,\"expected\":5,\"input\":[\"abcde\"],\"passed\":true},{\"actual\":5,\"error\":null,\"expected\":5,\"input\":[\"abcdecadeCADE\"],\"passed\":true}],\"total\":3}",
+    "responses": {
+      "D": "REVISION\n\n```python\ndef count_distinct_characters(string: str) -> int:\n    # Convert the string to lowercase to ensure case insensitivity\n    lower_string = string.lower()\n    \n    # Use a set to store unique characters\n    unique_chars = set(lower_string)\n    \n    # Return the number of unique characters\n    return len(unique_chars)\n```",
+      "E": "REVISION\n\n```python\ndef count_distinct_characters(string: str) -> int:\n    # Convert the string to lowercase to ensure case insensitivity\n    lower_string = string.lower()\n    \n    # Create a set from the string to remove duplicates\n    unique_chars = set(lower_string)\n    \n    # Return the number of unique characters\n    return len(unique_chars)\n```"
+    },
+    "hidden": {
+      "A": "999/999",
+      "B": "999/999",
+      "C": "999/999",
+      "D": "999/999",
+      "E": "999/999"
+    }
+  },
+  "case_6": {
+    "initial": "from typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    stack = []\n    max_depth = 0\n    current_depth = 0\n    \n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n            current_depth += 1\n            max_depth = max(max_depth, current_depth)\n        elif char == ')':\n            stack.pop()\n            current_depth -= 1\n    \n    return [max_depth] * len(paren_string.split())",
+    "response_b": "REVISION\n```python\nfrom typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    stack = []\n    max_depths = []\n    \n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n            current_depth = 0\n        elif char == ')':\n            stack.pop()\n            current_depth += 1\n            if not stack:\n                max_depths.append(current_depth)\n    \n    return max_depths\n```",
+    "response_cde": "REVISION\n```python\nfrom typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    stack = []\n    max_depth = 0\n    current_depth = 0\n    \n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n            current_depth += 1\n            max_depth = max(max_depth, current_depth)\n        elif char == ')':\n            stack.pop()\n            current_depth -= 1\n    \n    return [max_depth] * len(paren_string.split())\n```",
+    "hidden": {
+      "A": "66/66",
+      "B": "13/66",
+      "C": "66/66",
+      "D": "66/66",
+      "E": "66/66"
+    }
+  },
+  "summary": [
+    {
+      "condition": "A",
+      "passed": 15,
+      "total": 20,
+      "repairs": 0,
+      "regressions": 0,
+      "revise": null,
+      "keep": null,
+      "structural_changes": 0,
+      "unchanged": 20
+    },
+    {
+      "condition": "B",
+      "passed": 15,
+      "total": 20,
+      "repairs": 1,
+      "regressions": 1,
+      "revise": 20,
+      "keep": 0,
+      "structural_changes": 10,
+      "unchanged": 10
+    },
+    {
+      "condition": "C",
+      "passed": 16,
+      "total": 20,
+      "repairs": 1,
+      "regressions": 0,
+      "revise": 20,
+      "keep": 0,
+      "structural_changes": 9,
+      "unchanged": 11
+    },
+    {
+      "condition": "D",
+      "passed": 16,
+      "total": 20,
+      "repairs": 1,
+      "regressions": 0,
+      "revise": 20,
+      "keep": 0,
+      "structural_changes": 9,
+      "unchanged": 11
+    },
+    {
+      "condition": "E",
+      "passed": 16,
+      "total": 20,
+      "repairs": 1,
+      "regressions": 0,
+      "revise": 20,
+      "keep": 0,
+      "structural_changes": 9,
+      "unchanged": 11
+    }
+  ]
+}
