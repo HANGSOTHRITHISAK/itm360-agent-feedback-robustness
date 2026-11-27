@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "benchmark"
 
 
+# Stream a size-limited download and return its byte count and checksum.
 def _download(url: str, destination: Path, maximum_bytes: int) -> dict:
     if destination.exists():
         raise BenchmarkError(f"refusing to overwrite existing file: {destination}")
@@ -42,6 +43,7 @@ def _download(url: str, destination: Path, maximum_bytes: int) -> dict:
     return {"url": url, "bytes": total, "sha256": digest.hexdigest()}
 
 
+# Match the bytes to a Git blob and return their SHA-256 for the provenance record.
 def verify_source_bytes(data: bytes, git_blob: str) -> str:
     actual = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
     if actual != git_blob:
@@ -50,6 +52,7 @@ def verify_source_bytes(data: bytes, git_blob: str) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+# Count and hash the compressed bytes as the gzip reader consumes them.
 class HashingReader:
     def __init__(self, stream):
         self.stream, self.digest, self.total = stream, hashlib.sha256(), 0
@@ -61,6 +64,7 @@ class HashingReader:
         return data
 
 
+# Fetch the locked dataset and source files and record where each one came from.
 def retrieve(output_dir: Path = DATA_DIR) -> dict:
     lock = json.loads((ROOT / "configs" / "benchmark-source-lock.json").read_text(encoding="utf-8"))
     sources = {}
@@ -90,6 +94,7 @@ def retrieve(output_dir: Path = DATA_DIR) -> dict:
     return provenance
 
 
+# Build and verify both manifests before publishing them under their final names.
 def prepare(provenance: dict, data_dir: Path = DATA_DIR) -> tuple[dict, str]:
     manifest_dir = data_dir / "manifests"
     manifest_dir.mkdir(parents=True, exist_ok=True)

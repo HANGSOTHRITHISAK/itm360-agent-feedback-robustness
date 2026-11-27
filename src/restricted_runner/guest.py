@@ -1,5 +1,6 @@
 # Trusted bootstrap, sent as an interpreter argument (never a repository mount).
 
+# The guest checks its limits and reports readiness before the host sends the program.
 BOOTSTRAP = r'''
 import json, os, pathlib, sys
 

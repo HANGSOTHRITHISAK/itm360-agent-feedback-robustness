@@ -19,6 +19,7 @@ from feedback_robustness.experiment import (
 )
 
 
+# Run one requested phase or follow the saved-artifact dependencies from start to finish.
 def main():
     parser = argparse.ArgumentParser(description="Run the A-E feedback robustness experiment.")
     parser.add_argument("--config", type=Path, default=ROOT / "configs/experiment.json")

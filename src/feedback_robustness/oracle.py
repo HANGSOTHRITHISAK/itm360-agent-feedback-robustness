@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 EVALPLUS_EVAL_SOURCE = ROOT / "data" / "benchmark" / "sources" / "evalplus" / "eval" / "__init__.py"
 
 
+# Build a single-case scorer from the comparison statements in the pinned EvalPlus file.
 def load_pinned_oracle(source_path: Path = EVALPLUS_EVAL_SOURCE):
-    # Extract EvalPlus's comparison logic from the pinned source file.
     import numpy as np
 
     module = ast.parse(source_path.read_text(encoding="utf-8"))
@@ -42,6 +42,7 @@ def load_pinned_oracle(source_path: Path = EVALPLUS_EVAL_SOURCE):
     return namespace["step"]
 
 
+# Compare outputs in input order and return the verdicts and ending tolerance.
 def score_outputs(actual: list[dict], expected: list[dict], atol: float = 0.0, step_fn=None) -> tuple[list[bool], float]:
     if len(actual) != len(expected) or not expected:
         raise RuntimeError("incomplete or empty comparison batch")
@@ -53,6 +54,7 @@ def score_outputs(actual: list[dict], expected: list[dict], atol: float = 0.0, s
         if not candidate["ok"]:
             outcomes.append(False)
             continue
+        # EvalPlus can adjust the tolerance on one case and carry it into the next.
         passed, atol = step(candidate["value"], reference["value"], atol)
         outcomes.append(passed)
     return outcomes, atol

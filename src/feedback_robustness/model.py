@@ -13,8 +13,8 @@ from pathlib import Path
 SYSTEM_PROMPT = "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
 
 
+# Return available memory and GPU load, raising if the configured limits are exceeded.
 def check_resources(min_ram_gb: int = 3, min_gpu_mib: int = 4608, max_gpu_util: int = 10) -> dict:
-    # Verify sufficient free RAM and GPU VRAM before loading the model.
     info = {}
     if os.name == "nt":
         class MemoryStatus(ctypes.Structure):
@@ -50,6 +50,7 @@ def check_resources(min_ram_gb: int = 3, min_gpu_mib: int = 4608, max_gpu_util: 
 
 
 class QwenCoderModel:
+    # Load the requested local snapshot and keep its decoding settings for later calls.
     def __init__(self, cache_dir: Path, revision: str, decoding: dict):
         os.environ.setdefault("HF_HOME", str(cache_dir / "hf"))
         os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
@@ -75,6 +76,7 @@ class QwenCoderModel:
         self.torch = torch
         self.decoding = decoding
 
+    # Generate one response and save the prompt, token IDs and elapsed time together.
     def generate(self, user_prompt: str, out_path: Path) -> dict:
         if out_path.exists():
             raise RuntimeError(f"call output already exists: {out_path}")
@@ -100,12 +102,14 @@ class QwenCoderModel:
         }
         out_path.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
 
+        # Synchronize the GPU on both sides of generation to time completed work.
         self.torch.cuda.synchronize()
         start = time.perf_counter()
         with self.torch.inference_mode():
             output = self.model.generate(**inputs, generation_config=gen_cfg)
         self.torch.cuda.synchronize()
 
+        # The model returns the prompt as a prefix. Decode only the tokens it added.
         ids = output[0, inputs.input_ids.shape[1]:].tolist()
         max_new = self.decoding.get("max_new_tokens", 1024)
         record.update(

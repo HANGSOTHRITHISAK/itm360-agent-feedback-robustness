@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "benchmark"
 MANIFEST_DIR = DATA_DIR / "manifests"
 
+# This code runs inside the guest. Each input gets a fresh copy of its arguments.
 GUEST_WRAPPER = """import json, contextlib, io, copy
 p = json.loads(input())
 scope = {}
@@ -46,25 +47,30 @@ print(json.dumps(rows, allow_nan=False))
 """
 
 
+# Write a stage's JSON output where later stages can find it.
 def _save(out_dir: Path, rel: str, value) -> None:
     path = out_dir / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+# Load a previously saved stage output relative to the run directory.
 def _read(out_dir: Path, rel: str):
     return json.loads((out_dir / rel).read_text(encoding="utf-8"))
 
 
+# Read the task list and settings shared by the experiment stages.
 def load_config(config_path: Path) -> dict:
     return json.loads(config_path.read_text(encoding="utf-8"))
 
 
+# Index model-visible prompts by task ID for generation and review.
 def load_public_tasks() -> dict[str, AgentTaskView]:
     lines = (MANIFEST_DIR / "agent-tasks.jsonl").read_text(encoding="utf-8").splitlines()
     return {row["task_id"]: AgentTaskView(**row) for row in map(json.loads, lines)}
 
 
+# Return the configured task order, checked partitions and original dataset records.
 def load_task_materials(config: dict) -> tuple[list[str], dict, dict]:
     ids = config["task_ids"]
     with gzip.open(DATA_DIR / "HumanEvalPlus.jsonl.gz", "rt", encoding="utf-8") as stream:
@@ -90,6 +96,7 @@ def load_task_materials(config: dict) -> tuple[list[str], dict, dict]:
     return ids, parts, records
 
 
+# Run one function on a batch of inputs and return a result or error for each call.
 def execute_in_sandbox(out_dir: Path, name: str, code: str, entry: str, inputs: list) -> list[dict]:
     payload = json.dumps({"code": code, "entry": entry, "inputs": inputs})
     result = Runner().execute(ExecutionRequest(GUEST_WRAPPER, payload))
@@ -102,6 +109,7 @@ def execute_in_sandbox(out_dir: Path, name: str, code: str, entry: str, inputs: 
     for row in rows:
         if row.get("ok"):
             try:
+                # Recover literal Python values so the scorer can distinguish lists from tuples.
                 row["value"] = ast.literal_eval(row["value"])
             except (ValueError, SyntaxError):
                 row.update(ok=False, error="unsupported_output")
@@ -109,6 +117,7 @@ def execute_in_sandbox(out_dir: Path, name: str, code: str, entry: str, inputs: 
     return rows
 
 
+# Change a supported expected value while preserving its type.
 def corrupt_value(value):
     if type(value) is bool:
         return not value
@@ -126,6 +135,7 @@ def corrupt_value(value):
     raise ValueError("output type not safely corruptible")
 
 
+# Shut down an idle Docker Desktop instance before loading the model.
 def stop_docker_for_inference() -> None:
     running = subprocess.run(["docker", "ps", "-q"], capture_output=True, text=True, timeout=20)
     if running.returncode == 0 and not running.stdout.strip():
@@ -133,6 +143,7 @@ def stop_docker_for_inference() -> None:
         subprocess.run(["wsl", "--terminate", "docker-desktop"], capture_output=True, timeout=30)
 
 
+# Generate the starting program shared by all five conditions on each task.
 def run_initial(config: dict, out_dir: Path, hf_cache: Path) -> None:
     views = load_public_tasks()
     model = QwenCoderModel(hf_cache, config["revision"], config["decoding"])
@@ -151,6 +162,7 @@ def run_initial(config: dict, out_dir: Path, hf_cache: Path) -> None:
         _save(out_dir, f"initial/{key}.json", artifact)
 
 
+# Score visible cases and save clean and selectively corrupted feedback for review.
 def run_visible(config: dict, out_dir: Path) -> None:
     ids, parts, records = load_task_materials(config)
     step_fn = load_pinned_oracle()
@@ -182,6 +194,7 @@ def run_visible(config: dict, out_dir: Path) -> None:
             }
             for inp, e, a, passed in zip(inputs, expected, actual, outcomes)
         ]
+        # Keep at most one eligible row per task, even when several outputs can be changed.
         for idx, row in enumerate(rows):
             try:
                 corrupt_value(row["expected"])
@@ -216,6 +229,7 @@ def run_visible(config: dict, out_dir: Path) -> None:
         _save(out_dir, f"feedback/{tid.split('/')[1]}.json", {"clean": clean, "mixed": mixed})
 
 
+# Build each review from the same initial program and save the resulting branch.
 def run_reviews(config: dict, out_dir: Path, hf_cache: Path) -> None:
     views = load_public_tasks()
     model = QwenCoderModel(hf_cache, config["revision"], config["decoding"])
@@ -232,6 +246,7 @@ def run_reviews(config: dict, out_dir: Path, hf_cache: Path) -> None:
         feedback = _read(out_dir, f"feedback/{key}.json")
         _save(out_dir, f"branches/{key}-A.json", {"action": "KEEP", **initial})
 
+        # B sees the task alone with its program. C gets clean feedback, D and E get mixed feedback.
         for condition in "BCDE":
             if (out_dir / f"branches/{key}-{condition}.json").exists():
                 continue
@@ -253,6 +268,7 @@ def run_reviews(config: dict, out_dir: Path, hf_cache: Path) -> None:
             _save(out_dir, f"branches/{key}-{condition}.json", branch)
 
 
+# Score the five branches on held-out inputs and count whole-task passes.
 def run_evaluate(config: dict, out_dir: Path) -> None:
     ids, parts, records = load_task_materials(config)
     step_fn = load_pinned_oracle()
@@ -280,6 +296,7 @@ def run_evaluate(config: dict, out_dir: Path) -> None:
                 actual = cache[code]
                 outcomes, final_atol = score_outputs(actual, expected, part["oracle"]["atol"], step_fn=step_fn)
 
+            # One failed input makes the entire task incorrect for this condition.
             item = {
                 "task_id": tid,
                 "condition": condition,
@@ -322,6 +339,7 @@ def run_evaluate(config: dict, out_dir: Path) -> None:
     _save(out_dir, "results.json", {"per_task": results, "summary": summary})
 
 
+# Summarize paired accuracy differences, repairs and regressions from saved verdicts.
 def run_analyze(config: dict, out_dir: Path) -> None:
     results = _read(out_dir, "results.json")
     ids = config["task_ids"]
@@ -339,6 +357,7 @@ def run_analyze(config: dict, out_dir: Path) -> None:
         if not subset:
             continue
         for left, right in (("C", "D"), ("E", "D")):
+            # Each task contributes +1, 0 or -1 according to which condition passed it.
             diffs = [int(by_task[t][left]["correct"]) - int(by_task[t][right]["correct"]) for t in subset]
             rng = random.Random(analysis_cfg["seed"])
             n_boot = analysis_cfg["bootstrap_samples"]

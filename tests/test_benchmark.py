@@ -25,6 +25,7 @@ from feedback_robustness.benchmark import (
 from feedback_robustness.prepare_benchmark import HashingReader, verify_source_bytes
 
 
+# Build a tiny task with deliberate duplicates across the prompt, base and extra tests.
 def make_record(number=0, prompt=None):
     return {
         "task_id": f"HumanEval/{number}",
@@ -38,6 +39,7 @@ def make_record(number=0, prompt=None):
     }
 
 
+# Create both in-memory manifests so tests can alter one without touching benchmark files.
 def make_catalog():
     material = b"".join((canonical_json(make_record(i)) + "\n").encode() for i in range(24))
     private, public = io.StringIO(), io.StringIO()

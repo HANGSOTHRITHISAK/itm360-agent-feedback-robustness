@@ -39,6 +39,7 @@ OUTPUT_EXAMPLES = (
 _ACTION_RE = re.compile(r"(?:\*\*)?(KEEP|REVISE|REVISION)(?:\*\*)?:?", re.I)
 
 
+# Return parseable Python containing the requested function, accepting one enclosing fence.
 def extract_function(raw: str, entry_point: str) -> str:
     text = raw.strip()
     if text.startswith("```"):
@@ -52,8 +53,8 @@ def extract_function(raw: str, entry_point: str) -> str:
     return text
 
 
+# Compare syntax trees after removing docstrings so documentation edits count as no change.
 def structural_code(code: str) -> str:
-    # Compare program structure without comments, formatting, or docstrings.
     tree = ast.parse(code)
     for node in ast.walk(tree):
         if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
@@ -64,6 +65,7 @@ def structural_code(code: str) -> str:
     return ast.dump(tree, include_attributes=False)
 
 
+# Read a KEEP or REVISE response and classify how the submitted source changed.
 def parse_review(response: str, entry_point: str, initial_code: str, truncated: bool) -> dict:
     if truncated:
         raise ValueError("token limit")
@@ -107,6 +109,7 @@ def parse_review(response: str, entry_point: str, initial_code: str, truncated: 
         if not isinstance(node, (ast.FunctionDef, ast.Import, ast.ImportFrom)):
             raise ValueError("unexpected top-level source")
 
+    # A function containing only a docstring, ellipsis or pass is an unfinished answer.
     body = functions[0].body
     substantive = [
         node for node in body

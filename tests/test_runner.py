@@ -27,6 +27,7 @@ class InterfaceTests(unittest.TestCase):
 
 
 class DockerTests(unittest.TestCase):
+    # Send each synthetic program through the same container interface used for evaluation.
     def run_code(self, code, *, profile=None, stdin=""):
         result = Runner(profile).execute(ExecutionRequest(code, stdin))
         self.assertTrue(result.cleanup_verified)

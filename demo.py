@@ -1,3 +1,4 @@
+# Present the recorded feedback, review decisions and hidden-test scores in sequence.
 """Replay two saved HumanEval+ cases and the final results."""
 
 import argparse
@@ -5,6 +6,7 @@ import json
 from pathlib import Path
 
 
+# Show how two reviews responded to the same incorrect expected character count.
 def show_case_16(case):
     print("Case 1 | HumanEval/16 | count_distinct_characters")
     print("\nShared initial function")
@@ -18,6 +20,7 @@ def show_case_16(case):
     print(f'Hidden EvalPlus tests passed: {case["hidden"]["D"]} in every condition.')
 
 
+# Compare the self-review regression with the other conditions on nested parentheses.
 def show_case_6(case):
     print("Case 2 | HumanEval/6 | parse_nested_parens")
     print("\nShared initial function")
@@ -33,6 +36,7 @@ def show_case_6(case):
           f'C {hidden["C"]}, D {hidden["D"]}, E {hidden["E"]}.')
 
 
+# Display whole-task pass rates alongside repairs and revision counts.
 def show_summary(rows):
     print("Final evaluation | 20 tasks")
     print()
@@ -55,6 +59,7 @@ def show_summary(rows):
     print("Unchanged includes exact and AST-equivalent no-op revisions.")
 
 
+# Load the bundled cases and optionally pause between sections.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-pause", action="store_true",

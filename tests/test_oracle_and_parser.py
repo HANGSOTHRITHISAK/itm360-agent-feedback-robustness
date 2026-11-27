@@ -54,6 +54,7 @@ class OracleTests(unittest.TestCase):
         for out, exp, passed in cases:
             self.assertIs(step(out, exp, 0)[0], passed)
 
+        # The first comparison changes the tolerance that the second comparison receives.
         actual = [{"ok": True, "value": 1}, {"ok": True, "value": [2.0000005]}]
         expected = [{"ok": True, "value": 1.0000005}, {"ok": True, "value": [2]}]
         outcomes, atol = score_outputs(actual, expected, 0, step_fn=step)

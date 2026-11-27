@@ -16,6 +16,7 @@ from pathlib import Path
 
 from .guest import BOOTSTRAP
 
+# Pin the interpreter image by content so a later image tag cannot change the runtime.
 IMAGE = "python@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e"
 MIB = 1024 * 1024
 _EXECUTION_LOCK = threading.Lock()
@@ -39,6 +40,7 @@ class Profile:
     cleanup_seconds: float = 5
     output_bytes: int = MIB  # Independently for each stream.
 
+    # Reject invalid resource limits before constructing a Docker command.
     def __post_init__(self):
         for field in dataclasses.fields(self):
             value = getattr(self, field.name)
@@ -47,10 +49,12 @@ class Profile:
             if not field.name.endswith("seconds") and not isinstance(value, int):
                 raise ValueError(f"integer limit required: {field.name}")
 
+    # Map each writable guest directory to its maximum size in bytes.
     @property
     def storage(self):
         return {"/work": self.work_bytes, "/tmp": self.tmp_bytes, "/dev/shm": self.shm_bytes}
 
+    # Describe the resource settings that the running guest must observe.
     @property
     def guest_expectations(self):
         return {"cgroup": {"cpu.max": "100000 100000", "memory.max": str(self.memory_bytes),
@@ -62,6 +66,7 @@ class ExecutionRequest:
     code: str
     stdin: str = ""
 
+    # Encode one newline-delimited request and enforce the transport size limit.
     def encode(self):
         if not isinstance(self.code, str) or not isinstance(self.stdin, str):
             raise ValueError("code and stdin must be strings")
@@ -99,6 +104,7 @@ class _Capture:
         self.header = None
         self.error = None
 
+    # Drain a stream, keeping bounded output and counting every byte after the handshake.
     def read(self, stream):
         prefix = bytearray()
         try:
@@ -126,6 +132,7 @@ class _Capture:
 
 
 class Runner:
+    # Select a local daemon and share the execution lock across runner instances.
     def __init__(self, profile=None, endpoint=None):
         self.profile = profile or Profile()
         self.endpoint = endpoint or ("npipe:////./pipe/docker_engine" if os.name == "nt" else "unix:///var/run/docker.sock")
@@ -137,6 +144,7 @@ class Runner:
             raise SandboxError("Docker CLI unavailable")
         self._lock = _EXECUTION_LOCK
 
+    # Run a bounded Docker CLI call and surface setup or daemon errors.
     def _call(self, args, timeout, check=True):
         try:
             result = subprocess.run(self._command + args, capture_output=True, timeout=max(0.01, timeout), env=self._env)
@@ -147,12 +155,14 @@ class Runner:
             raise SandboxError(f"Docker {args[0]} failed: {result.stderr.decode(errors='replace')[:2000]}")
         return result
 
+    # Decode Docker metadata used to check the execution environment.
     def _json(self, args, timeout=None):
         try:
             return json.loads(self._call(args, timeout or self.profile.startup_seconds).stdout)
         except (ValueError, KeyError) as exc:
             raise SandboxError("invalid Docker metadata") from exc
 
+    # Verify the local daemon and pinned image before creating a container.
     def _preflight(self):
         info = self._json(["info", "--format", "{{json .}}"])
         if info.get("OSType") != "linux" or str(info.get("CgroupVersion")) != "2":
@@ -165,6 +175,7 @@ class Runner:
         self._image_id = image["Id"]
         self._version = self._json(["version", "--format", "{{json .Server.Version}}"])
 
+    # Translate the profile into container settings and pass the expected limits to the guest.
     def _create_args(self, name):
         p = self.profile
         args = ["create", "--name", name, "--label", "itm360.restricted-runner=true", "--platform", "linux/amd64",
@@ -180,6 +191,7 @@ class Runner:
         return args + [self._image_id, "-i", "PATH=/usr/local/bin:/usr/bin:/bin", "HOME=/work", "TMPDIR=/tmp", "LANG=C.UTF-8",
                        "/usr/local/bin/python", "-I", "-u", "-c", BOOTSTRAP, json.dumps(p.guest_expectations)]
 
+    # Check what Docker actually configured before starting the guest.
     def _verify_config(self, obj):
         h, c, p = obj["HostConfig"], obj["Config"], self.profile
         exact = {"NetworkMode": "none", "IpcMode": "private", "CgroupnsMode": "private", "Privileged": False,
@@ -205,6 +217,7 @@ class Runner:
         if any(item.split("=", 1)[0] not in allowed_env for item in c.get("Env", [])):
             raise SandboxError("unexpected container environment")
 
+    # Remove this run's container and check that the daemon no longer lists it.
     def _cleanup(self, name):
         deadline = time.monotonic() + self.profile.cleanup_seconds
         self._call(["rm", "--force", name], deadline - time.monotonic(), check=False)
@@ -212,6 +225,7 @@ class Runner:
         if remaining.strip():
             raise SandboxError(f"cleanup could not be verified for {name}")
 
+    # Execute one request and return the guest outcome with its resource and cleanup record.
     def execute(self, request: ExecutionRequest) -> ExecutionResult:
         payload = request.encode()
         with self._lock, tempfile.TemporaryDirectory(prefix="itm360-docker-") as config:
@@ -237,6 +251,7 @@ class Runner:
                     thread = threading.Thread(target=capture.read, args=(stream,), daemon=True)
                     thread.start()
                     threads.append(thread)
+                # Wait for the guest's own checks before sending any program text.
                 if not out.ready.wait(max(0, setup_deadline - time.monotonic())) or not isinstance(out.header, dict) or out.header.get("ready") is not True:
                     raise SandboxError(f"guest isolation preflight failed: {out.header or out.error or 'no readiness record'}")
                 execution_started = time.monotonic()
@@ -276,6 +291,7 @@ class Runner:
                     raise SandboxError("output capture failure")
                 if out.overflow.is_set() or err.overflow.is_set():
                     reason = "output_limit"
+                # Use the daemon's exit and memory status to distinguish program errors from resource limits.
                 status = reason or ("memory_limit" if state["OOMKilled"] else "ok" if state["ExitCode"] == 0 else "program_error")
                 result = ExecutionResult(status, state["ExitCode"], out.data.decode(errors="replace"), err.data.decode(errors="replace"),
                                          out.total, err.total, time.monotonic() - started, state["OOMKilled"], True,

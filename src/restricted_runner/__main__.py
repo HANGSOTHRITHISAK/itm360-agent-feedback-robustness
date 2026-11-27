@@ -7,6 +7,7 @@ import sys
 from .runner import ExecutionRequest, Runner, SandboxError
 
 
+# Validate one request and report either its execution result or a sandbox error as JSON.
 def main():
     try:
         raw = sys.stdin.buffer.read(1024 * 1024 + 1)

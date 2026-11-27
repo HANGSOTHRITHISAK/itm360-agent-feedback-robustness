@@ -12,6 +12,7 @@ import re
 import time
 from dataclasses import dataclass
 
+# The seed and domain label fix the task order independently of the dataset's row order.
 SEED = 20261030
 DOMAIN = "itm360-dev-task-order-v1"
 COMMIT = "e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2"
@@ -25,19 +26,23 @@ class BenchmarkError(ValueError):
     """Raised when benchmark data or partitions fail validation."""
 
 
+# Use one JSON spelling for each record so its hash survives a change in key order.
 def canonical_json(value) -> str:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False)
 
 
+# Hash text using the same encoding as the benchmark manifests.
 def sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+# Check the expected digest length before comparing a manifest entry.
 def require_hash(value, name, length=64):
     if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{" + str(length) + "}", value):
         raise BenchmarkError(f"invalid hash for {name}")
 
 
+# Parse one record, rejecting duplicate fields and nonfinite numbers.
 def strict_json(text):
     def pairs(items):
         result = {}
@@ -58,8 +63,8 @@ def strict_json(text):
         raise BenchmarkError("invalid benchmark JSON") from exc
 
 
+# Tag each argument recursively so True, 1 and 1.0 have distinct test identities.
 def typed_value(value):
-    # Include the type in each encoded value.
     if value is None:
         return ["none"]
     if type(value) is bool:
@@ -78,12 +83,14 @@ def typed_value(value):
     raise BenchmarkError("unsupported input type or nonfinite value")
 
 
+# Identify a complete call by its ordered, type-tagged arguments.
 def input_hash(arguments):
     if type(arguments) not in (list, tuple):
         raise BenchmarkError("test inputs must be argument sequences")
     return sha256(canonical_json(["args", [typed_value(x) for x in arguments]]))
 
 
+# Rank task IDs by a seeded digest to reproduce the development split.
 def development_order(task_ids, seed=SEED):
     ids = tuple(task_ids)
     if len(ids) != len(set(ids)) or any(not re.fullmatch(r"HumanEval/\d+", x) for x in ids):
@@ -99,6 +106,7 @@ def development_order(task_ids, seed=SEED):
     )
 
 
+# Read literal values and previously bound names from an example's syntax tree.
 def _literal(node, bindings):
     if isinstance(node, ast.Name) and node.id in bindings:
         return bindings[node.id]
@@ -118,6 +126,7 @@ def _literal(node, bindings):
     raise BenchmarkError("prompt example requires nonliteral evaluation")
 
 
+# Put positional arguments, keywords and defaults in function-signature order.
 def _arguments(call, function, bindings):
     if function.args.vararg or function.args.kwarg or function.args.kwonlyargs:
         raise BenchmarkError("unsupported prompt signature")
@@ -137,6 +146,7 @@ def _arguments(call, function, bindings):
     return [values[name] for name in names]
 
 
+# Yield complete calls from prose, including calls containing quoted parentheses.
 def _call_texts(text, entry_point):
     for match in re.finditer(r"\b" + re.escape(entry_point) + r"\s*\(", text):
         depth, quote, escaped = 1, None, False
@@ -162,6 +172,7 @@ def _call_texts(text, entry_point):
             raise BenchmarkError("unbalanced prompt example")
 
 
+# Return the example input hashes and any cases that need manual review.
 def prompt_examples(prompt, entry_point):
     # Extract literal example inputs from a task docstring without executing code.
     problems, hashes, bindings = [], set(), {}
@@ -172,6 +183,7 @@ def prompt_examples(prompt, entry_point):
             raise BenchmarkError("entry point missing or ambiguous in prompt")
         function = functions[0]
         doc = ast.get_docstring(function, clean=False) or ""
+        # Read the original spelling so an escape inside an example survives parsing the docstring.
         if function.body and isinstance(function.body[0], ast.Expr) and isinstance(function.body[0].value, ast.Constant):
             segment = ast.get_source_segment(prompt, function.body[0].value) or ""
             opening = re.match(r'(?i)(?:r|u)?("""|\x27\x27\x27)', segment)
@@ -191,6 +203,7 @@ def prompt_examples(prompt, entry_point):
                         bindings[statement.targets[0].id] = _literal(statement.value, bindings)
                 except BenchmarkError:
                     problems.append("nonliteral_or_ambiguous_doctest_input")
+        # Some tasks describe calls in ordinary text outside the interactive examples.
         prose = "\n".join(line for line in doc.splitlines() if not line.lstrip().startswith((">>>", "...")))
         for text in _call_texts(prose, entry_point):
             calls_seen += 1
@@ -217,6 +230,7 @@ def prompt_examples(prompt, entry_point):
     return tuple(sorted(hashes)), tuple(sorted(set(problems)))
 
 
+# Record how EvalPlus compares outputs and flag tasks needing a special scoring rule.
 def oracle_contract(entry_point, atol):
     if type(atol) not in (int, float) or not math.isfinite(atol) or atol < 0:
         raise BenchmarkError("invalid EvalPlus tolerance")
@@ -230,6 +244,7 @@ def oracle_contract(entry_point, atol):
     }
 
 
+# Build one task's visible and held-out test lists from their original row indices.
 def partition_record(record):
     required = {"task_id", "prompt", "entry_point", "canonical_solution", "contract", "base_input", "plus_input", "atol"}
     if not isinstance(record, dict) or not required <= record.keys():
@@ -248,6 +263,7 @@ def partition_record(record):
     base_hashes = [input_hash(value) for value in record["base_input"]]
     all_base = set(base_hashes)
 
+    # Use the first three distinct base inputs in their original order for feedback.
     visible, seen = [], set()
     for index, identity in enumerate(base_hashes):
         if identity not in seen and len(visible) < 3:
@@ -310,10 +326,12 @@ class AgentTaskView:
     prompt_sha256: str
 
 
+# Expose the prompt and function name to the model while keeping test inputs private.
 def agent_view(record) -> AgentTaskView:
     return AgentTaskView(record["task_id"], record["prompt"], record["entry_point"], sha256(record["prompt"]))
 
 
+# Check source indices, test identities and exclusion rules for a usable partition.
 def validate_partition(partition):
     visible, heldout = partition["visible"], partition["heldout"]
     if partition.get("input_rule") != INPUT_RULE or not re.fullmatch(r"HumanEval/\d+", partition["task_id"]):
@@ -350,6 +368,7 @@ def validate_partition(partition):
         raise BenchmarkError("unsupported oracle")
 
 
+# Stream the dataset into public prompts and private tests, returning a summary of both.
 def build_catalog(stream, private_output, public_output, provenance, guard=lambda: None, development_count=20):
     summaries, material_hashes, ids = [], [], set()
     byte_hash = hashlib.sha256()
@@ -393,6 +412,7 @@ def build_catalog(stream, private_output, public_output, provenance, guard=lambd
     if len(ids) < development_count:
         raise BenchmarkError("catalog too small for development split")
     order = development_order(ids)
+    # Reserve the first ranked tasks for development before filtering final candidates.
     dev = order[:development_count]
     potential = tuple(x for x in order[development_count:] if not next(s for s in summaries if s["task_id"] == x)["blockers"])
     return {
@@ -410,6 +430,7 @@ def build_catalog(stream, private_output, public_output, provenance, guard=lambd
     }
 
 
+# Rebuild the split and cross-check both manifests against the saved review.
 def verify_review(review, expected_sha256, private_stream, public_stream):
     require_hash(expected_sha256, "review")
     if sha256(canonical_json(review)) != expected_sha256:

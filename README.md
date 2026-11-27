@@ -6,7 +6,7 @@ An undergraduate study testing whether noisy/incorrect test feedback hurts LLM c
 
 * **Model:** `Qwen/Qwen2.5-Coder-1.5B-Instruct` (`2e1fd397ee46e1388853d2af2c993145b0f1098a`)
 * **Benchmark:** HumanEval+ v0.1.10 (EvalPlus v0.3.1 evaluation semantics)
-* **Task split:** 20 development tasks and 20 separate final evaluation tasks.
+* **Task split:** 20 tasks were reserved for development. The first five were used in preliminary experiments. A separate set of 20 tasks was used for final evaluation.
 
 ## Experiment Design
 
@@ -20,7 +20,7 @@ For each of the 20 final evaluation tasks, the model generates one initial solut
 * **D (Mixed feedback):** Same as C, except 5 of the 11 eligible test reports have one expected output corrupted (inputs and actual outputs stay intact).
 * **E (Mixed feedback + credibility prompt):** Same corrupted reports as D, plus a short instruction telling the model to verify feedback against the task spec before trusting it.
 
-Conditions C–E see up to three distinct visible base tests per task during review. Final scoring uses 15,505 clean hidden HumanEval+ tests across the 20 evaluation tasks. Hidden tests are excluded from generation and review. A task passes only if every hidden test passes. Generated programs run inside isolated, network-disabled Docker containers with Python 3.12 and resource limits.
+Conditions C–E see up to three distinct visible base tests per task during review. Final scoring uses 15,505 clean hidden HumanEval+ tests across the 20 evaluation tasks. The model did not receive the held-out scoring inputs as test reports during generation or review. A task passes only if every hidden test passes. Generated programs run inside isolated, network-disabled Docker containers with Python 3.12 and resource limits.
 
 ![Experimental pipeline from the shared initial solution through conditions A-E and hidden-test scoring](figures/01_experimental_pipeline.png)
 
@@ -53,6 +53,7 @@ Conditions C–E see up to three distinct visible base tests per task during rev
 | `configs/experiment.json`, `configs/benchmark-source-lock.json` | Experiment settings, task IDs, and pinned benchmark sources |
 | `data/benchmark/` | HumanEval+ dataset, task manifests, and pinned EvalPlus source |
 | `results/results.json`, `results/analysis.json`, `results/corruption-map.json` | Saved outcomes, analysis, and corrupted feedback entries |
+| `evaluation_history.txt` | Evaluation history by task and condition. The frozen model had no training history. |
 | `scripts/run_experiment.py` | Command-line entry point for the experiment |
 | `src/feedback_robustness/experiment.py`, `model.py` | A–E experiment and Qwen inference |
 | `src/feedback_robustness/benchmark.py`, `prepare_benchmark.py` | Task partitioning, validation, and manifest preparation |
@@ -115,6 +116,8 @@ python -B scripts/run_experiment.py --phase all
 
 ## Limitations & Credits
 
-* Small sample (20 tasks), single 1.5B model, and one deterministic greedy run—so identical scores between C, D, and E do not establish general equivalence.
+* Small sample (20 tasks), single 1.5B model, and one deterministic greedy run so identical scores between C, D, and E do not establish equivalent.
+* On `HumanEval/6`, one held-out input also appeared in the public prompt, and four more had answers recoverable from prompt or visible examples. Excluding all five left every task-level outcome unchanged.
+* HumanEval is public, so Prior exposure to its tasks during model pretraining is still possible.
 * The repository includes the final summaries and two replay cases. Full run logs and model weights are kept outside the submission.
 * Built on [EvalPlus](https://github.com/evalplus/evalplus) (upstream notices kept in `data/benchmark/sources/`) and [Qwen2.5-Coder-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct).
