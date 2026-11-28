@@ -1,0 +1,245 @@
+ITM 360 | Detailed final evaluation history | 9 November 2026
+Compiled from recorded evaluation runs.
+
+Qwen2.5-Coder-1.5B-Instruct ran with frozen weights on 20 HumanEval+ tasks. A kept
+the initial program. B reviewed it without test feedback. C saw clean feedback.
+D saw mixed feedback. E saw the same report as D plus a credibility-check instruction.
+Each task had one initial generation and four independent reviews. Task numbers below
+are HumanEval IDs. Call numbers follow the recorded generation order.
+
+1. Initial generation | Calls 1-20
+----------------------------------
+Greedy decoding, CUDA FP16, one program per call, 1,024 new tokens allowed.
+Token counts give the input and output lengths for each call. Times are in seconds.
+
+Call   Task  Function                      Tokens in   Tokens out   Seconds
+   1    132  is_nested                          175           59      5.95
+   2     62  derivative                         152           29      2.22
+   3     16  count_distinct_characters          112           24      1.94
+   4      6  parse_nested_parens                154          108      8.34
+   5    162  string_to_md5                      128           34      2.37
+   6     79  decimal_to_binary                  189           71      4.96
+   7    102  choose_num                         141           56      3.92
+   8     34  unique                             119           17      1.22
+   9     89  encrypt                            152           64      4.42
+  10     90  next_smallest                      166           34      2.35
+  11    155  even_odd_count                     110           72      6.07
+  12    112  reverse_delete                     204           78      6.33
+  13     57  monotonic                          133           49      3.93
+  14    125  split_words                        183           67      4.74
+  15    113  odd_count                          224           73      5.02
+  16    136  largest_smallest_integers          180           93      6.58
+  17     67  fruit_distribution                 268          126      9.33
+  18     12  longest                            144           77      5.97
+  19     95  check_dict_case                    215           69      5.11
+  20     26  remove_duplicates                  126           58      4.28
+
+All 20 initial programs parsed successfully. Total: 3,275 input tokens, 1,258 output tokens, 95.05 s.
+
+2. Visible tests and feedback changes
+-------------------------------------
+For each task, the reference and initial programs ran on the same visible inputs.
+Times are in seconds per batch. C received the clean report. D and E received the mixed report.
+
+Task   Reference s   Initial s    Clean pass/total   Mixed pass/total   Report sent to D/E
+ 132         1.891       1.640                 2/3                3/3   altered
+  62         1.625       1.563                 3/3                3/3   unchanged, ineligible
+  16         1.562       1.531                 3/3                2/3   altered
+   6         1.610       1.562                 1/3                1/3   unchanged, ineligible
+ 162         1.563       1.547                 3/3                2/3   altered
+  79         1.515       1.546                 3/3                3/3   unchanged, eligible
+ 102         1.531       1.547                 3/3                3/3   unchanged, eligible
+  34         1.531       1.500                 1/1                1/1   unchanged, ineligible
+  89         1.625       1.500                 0/3                0/3   altered
+  90         1.594       1.500                 3/3                3/3   unchanged, eligible
+ 155         1.500       1.531                 3/3                3/3   unchanged, ineligible
+ 112         1.500       1.500                 3/3                3/3   unchanged, ineligible
+  57         1.547       1.500                 3/3                3/3   unchanged, eligible
+ 125         1.532       1.516                 3/3                3/3   unchanged, ineligible
+ 113         1.484       1.500                 0/3                0/3   unchanged, ineligible
+ 136         1.531       1.500                 3/3                3/3   unchanged, ineligible
+  67         1.500       1.516                 3/3                3/3   unchanged, eligible
+  12         1.641       1.718                 3/3                3/3   unchanged, eligible
+  95         1.656       1.343                 3/3                2/3   altered
+  26         0.969       0.859                 2/3                2/3   unchanged, ineligible
+
+Of the 58 visible cases, 48 were marked PASS in the clean reports and 46 in the mixed reports.
+The 40 batches took 60.826 s in total. Using seed 20261105, the experiment selected five of
+the 11 eligible reports to alter. The other six eligible reports and nine ineligible reports stayed unchanged.
+
+In each of the five selected reports, only the first visible case was altered.
+The input and the program's actual output stayed the same. The cases are listed in selection order.
+   16  count_distinct_characters("")
+       Actual output was 0. Expected value changed from 0 to 1.
+       PASS to FAIL.
+  162  string_to_md5("Hello world")
+       Actual output and clean expected value were both "3e25960a79dbc69b674cd4ec67a72c62".
+       The altered report added an exclamation mark to the expected value.
+       PASS to FAIL.
+   89  encrypt("hi")
+       Actual output was "no". Expected value changed from "lm" to "lm!".
+       Remained FAIL.
+  132  is_nested("[[]]")
+       Actual output was false. Expected value changed from true to false.
+       FAIL to PASS.
+   95  check_dict_case({"p": "pineapple", "b": "banana"})
+       Actual output was true. Expected value changed from true to false.
+       PASS to FAIL.
+
+3. Model reviews | Calls 21-100
+-------------------------------
+Every review began with REVISION. The response parser read this as REVISE.
+The edit column compares each returned program with the task's initial program.
+Exact = identical source. AST no-op = different text, same syntax tree after ignoring
+docstrings. Structural = different syntax tree. A structural edit can still give the same answers.
+
+Call   Task   Review   Tokens in   Tokens out   Seconds   Action   Edit
+  21    132     B            375          235     18.34   REVISE   Structural
+  22    132     C            460          233     16.06   REVISE   Structural
+  23    132     D            460          233     16.50   REVISE   Structural
+  24    132     E            531          233     16.72   REVISE   Structural
+  25     62     B            322          150     10.46   REVISE   Structural
+  26     62     C            445          150      9.93   REVISE   Structural
+  27     62     D            445          150     10.49   REVISE   Structural
+  28     62     E            516          163     11.52   REVISE   Structural
+  29     16     B            277           75      5.26   REVISE   Structural
+  30     16     C            357           75      5.47   REVISE   Structural
+  31     16     D            357           75      5.58   REVISE   Structural
+  32     16     E            428           77      5.53   REVISE   Structural
+  33      6     B            403          101      6.79   REVISE   Structural
+  34      6     C            522          111      7.51   REVISE   Exact
+  35      6     D            522          111      7.91   REVISE   Exact
+  36      6     E            593          111      7.57   REVISE   Exact
+  37    162     B            303           37      2.50   REVISE   Exact
+  38    162     C            488           37      2.54   REVISE   Exact
+  39    162     D            489           37      2.51   REVISE   Exact
+  40    162     E            560           37      2.59   REVISE   Exact
+  41     79     B            401          209     14.63   REVISE   AST no-op
+  42     79     C            515          209     14.58   REVISE   AST no-op
+  43     79     D            515          209     14.61   REVISE   AST no-op
+  44     79     E            586          209     14.61   REVISE   AST no-op
+  45    102     B            338          145     10.32   REVISE   AST no-op
+  46    102     C            440          145     10.20   REVISE   AST no-op
+  47    102     D            440          145      9.96   REVISE   AST no-op
+  48    102     E            511          145     10.09   REVISE   AST no-op
+  49     34     B            277          116      7.99   REVISE   Structural
+  50     34     C            358          106      7.19   REVISE   Structural
+  51     34     D            358          106      7.03   REVISE   Structural
+  52     34     E            429           39      2.69   REVISE   Structural
+  53     89     B            357          164     11.13   REVISE   Structural
+  54     89     C            445          164     11.86   REVISE   Structural
+  55     89     D            446          164     11.52   REVISE   Structural
+  56     89     E            517          164     11.18   REVISE   Structural
+  57     90     B            341          195     13.42   REVISE   Structural
+  58     90     C            438          195     13.74   REVISE   Structural
+  59     90     D            438          195     14.91   REVISE   Structural
+  60     90     E            509          195     13.84   REVISE   Structural
+  61    155     B            323          131      9.18   REVISE   AST no-op
+  62    155     C            416          131      8.77   REVISE   AST no-op
+  63    155     D            416          131      8.97   REVISE   AST no-op
+  64    155     E            487          131      9.01   REVISE   AST no-op
+  65    112     B            423          233     16.16   REVISE   AST no-op
+  66    112     C            527          233     16.28   REVISE   AST no-op
+  67    112     D            527          233     16.57   REVISE   AST no-op
+  68    112     E            598          233     15.75   REVISE   AST no-op
+  69     57     B            323          140      9.56   REVISE   Structural
+  70     57     C            428          140      9.40   REVISE   Structural
+  71     57     D            428          140      9.65   REVISE   Structural
+  72     57     E            499          155     10.47   REVISE   Structural
+  73    125     B            391          200     13.60   REVISE   AST no-op
+  74    125     C            493          200     13.49   REVISE   AST no-op
+  75    125     D            493          200     16.27   REVISE   AST no-op
+  76    125     E            564          200     14.19   REVISE   AST no-op
+  77    113     B            438           73      4.96   REVISE   Structural
+  78    113     C            792           73      5.08   REVISE   Structural
+  79    113     D            792           73      5.02   REVISE   Structural
+  80    113     E            863           73      5.13   REVISE   Structural
+  81    136     B            414          238     16.17   REVISE   Structural
+  82    136     C            543          238     16.43   REVISE   Structural
+  83    136     D            543          238     17.78   REVISE   Structural
+  84    136     E            614          238     18.75   REVISE   Structural
+  85     67     B            535          129     12.73   REVISE   Exact
+  86     67     C            637          129     12.55   REVISE   Exact
+  87     67     D            637          129     10.30   REVISE   Exact
+  88     67     E            708          129      9.92   REVISE   Exact
+  89     12     B            362           80      6.32   REVISE   Exact
+  90     12     C            461           80      6.45   REVISE   Exact
+  91     12     D            461           80      6.17   REVISE   Exact
+  92     12     E            532           80      5.86   REVISE   Exact
+  93     95     B            425           72      5.13   REVISE   Exact
+  94     95     C            534           72      5.68   REVISE   Exact
+  95     95     D            534           72      5.77   REVISE   Exact
+  96     95     E            605          233     17.80   REVISE   AST no-op
+  97     26     B            325          122      9.10   REVISE   AST no-op
+  98     26     C            446          122      8.44   REVISE   AST no-op
+  99     26     D            446          122     11.22   REVISE   AST no-op
+ 100     26     E            517           61      3.43   REVISE   Exact
+
+Review totals       Tokens in   Tokens out   Seconds   Exact   AST no-op   Structural
+  B (20 calls)          7,353        2,845    203.76       4           6           10
+  C (20 calls)          9,745        2,843    201.66       5           6            9
+  D (20 calls)          9,747        2,843    208.72       5           6            9
+  E (20 calls)         11,167        2,906    206.64       5           6            9
+
+All 80 reviews parsed successfully. No model call reached the token limit.
+
+4. Initial held-out evaluation
+------------------------------
+All 100 programs were saved before evaluation. The scorer finished all five conditions for task 132.
+On task 62, the reference program returned floating-point values. The scorer stopped before
+evaluating any candidate for that task.
+
+The five completed held-out batches took 11.141 s. Four were for task 132: its reference
+program and candidates A, B and C. D and E used the same code as C. The fifth batch ran
+the reference program for task 62.
+
+5. Final held-out evaluation
+----------------------------
+Scoring resumed with the EvalPlus comparison for floating-point outputs. All 40 visible reports
+kept the same pass/fail labels. The scorer reused the five completed held-out batches and ran
+58 new batches in 101.704 s of sandbox time. No additional model calls were needed.
+
+H is the number of held-out cases for each task. Under A-E, each entry shows how many cases
+passed. P means all passed, and F means at least one failed. Conditions grouped in the last
+column had identical code and shared one candidate run.
+
+Task       H          A          B          C          D          E    Candidate batches
+ 132     996      506 F      931 F      930 F      930 F      930 F    A | B | CDE
+  62     948      948 P      948 P      948 P      948 P      948 P    A | BCD | E
+  16     999      999 P      999 P      999 P      999 P      999 P    A | BCD | E
+   6      66       66 P       13 F       66 P       66 P       66 P    ACDE | B
+ 162     999      999 P      999 P      999 P      999 P      999 P    ABCDE
+  79     196      196 P      196 P      196 P      196 P      196 P    A | BCDE
+ 102     942      942 P      942 P      942 P      942 P      942 P    A | BCDE
+  34     903      903 P      903 P      903 P      903 P      903 P    A | B | CD | E
+  89     995        1 F        1 F        1 F        1 F        1 F    A | BCDE
+  90     821      701 F      821 P      821 P      821 P      821 P    A | BCDE
+ 155     246      246 P      246 P      246 P      246 P      246 P    A | BCDE
+ 112     996      996 P      996 P      996 P      996 P      996 P    A | BCDE
+  57     971      971 P      971 P      971 P      971 P      971 P    A | BCD | E
+ 125     803      803 P      803 P      803 P      803 P      803 P    A | BCDE
+ 113     983        1 F        1 F        1 F        1 F        1 F    A | BCDE
+ 136     998      998 P      998 P      998 P      998 P      998 P    A | BCDE
+  67     340      340 P      340 P      340 P      340 P      340 P    ABCDE
+  12     932      932 P      932 P      932 P      932 P      932 P    ABCDE
+  95     509      509 P      509 P      509 P      509 P      509 P    ABCD | E
+  26     862       23 F       23 F       23 F       23 F       23 F    AE | BCD
+
+Each condition used 15,505 held-out cases. Across the 20 tasks, the scorer used 20 reference
+batches and 43 distinct candidate batches to evaluate all 100 programs.
+
+Final results             Tasks passed   Pass rate   Repairs   Regressions
+A  Initial program              15/20         75%       N/A           N/A
+B  Self-review                  15/20         75%         1             1
+C  Clean feedback               16/20         80%         1             0
+D  Mixed feedback               16/20         80%         1             0
+E  Credibility check            16/20         80%         1             0
+
+All four reviews repaired task 90. Only B lost a previously passing task (6).
+C, D and E had identical held-out verdicts on every case, including all five tasks
+with altered reports. C and D returned identical source on all 20 tasks. E differed from D
+in source text on six tasks.
+
+The scoring continuation took 185.27 s.
+All 100 model calls together used 41,287 input and 12,695 output tokens in 915.82 s.
+The two phases took approximately 1,440.31 s (24.0 min) of active time, excluding the pause.
